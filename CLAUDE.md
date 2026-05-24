@@ -17,8 +17,25 @@ QuantMind is a quantitative trading platform with Python backend (FastAPI) and E
 
 ## Commands
 
-### Backend
+### Environment Setup
 ```bash
+# Create and activate virtual environment (first time only)
+python3 -m venv .venv
+source .venv/bin/activate  # On macOS/Linux
+# .venv\Scripts\activate   # On Windows
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Deactivate virtual environment when done
+deactivate
+```
+
+### Backend in container
+```bash
+# IMPORTANT: Always activate .venv before running backend commands
+source .venv/bin/activate
+
 # Start all services (Docker)
 docker-compose up -d
 
@@ -34,6 +51,12 @@ python backend/run_tests.py trade-long-short  # QMT MVP chain tests
 # Lint/format
 ruff check backend/
 ruff format backend/
+```
+
+### Backend in local development
+```bash
+uv ...
+
 ```
 
 ### Frontend (Electron app in `electron/`)
