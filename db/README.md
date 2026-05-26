@@ -95,3 +95,17 @@ graph TD
 ```
 
 **重要提醒**：`fundamental_aligned.parquet` 是整个平台的“数据心脏”，在进行任何策略研发前，请务必确保该文件已通过 `sync_qlib_from_parquet.py` 等脚本完成最新日期的同步。
+
+
+For redis, if want to use the pwd
+
+```redis-cli
+redis-cli -h 127.0.0.1 -p 6379 -a quantmind2026
+ACL SETUSER default on >quantmind2026
+```
+
+add admin and pwd admin123 in postgreSQL DB
+```
+
+
+```

@@ -1,33 +1,3 @@
-<p align="center">
-  <img src="docs/images/Dashboard.png" alt="QuantMind Dashboard" width="100%">
-</p>
-
-<h1 align="center">QuantMind</h1>
-
-<p align="center">
-  <strong>新一代智能量化交易架构</strong>
-</p>
-
-<p align="center">
-  <strong>打通模型训练、回测、推理、实盘全流程闭环</strong>
-</p>
-
-<p align="center">
-  <a href="#-核心特性">核心特性</a> •
-  <a href="#-快速开始">快速开始</a> •
-  <a href="#-功能演示">功能演示</a> •
-  <a href="#-技术架构">技术架构</a> •
-  <a href="#-文档导航">文档导航</a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Python">
-  <img src="https://img.shields.io/badge/Node.js-20+-green.svg" alt="Node.js">
-  <img src="https://img.shields.io/badge/License-AGPL%20v3-blue.svg" alt="License">
-  <img src="https://img.shields.io/badge/Qlib-Powered-orange.svg" alt="Qlib">
-</p>
-
----
 
 ## ✨ 核心特性
 
@@ -378,25 +348,3 @@ quantmind/
 ## 📄 License
 
 [GNU Affero General Public License v3.0](LICENSE)
-
----
-
-## 🙏 致谢
-
-- [Qlib](https://github.com/microsoft/qlib) — 微软量化投资平台
-- [LightGBM](https://github.com/microsoft/LightGBM) — 微软梯度提升框架
-- [FastAPI](https://fastapi.tiangolo.com/) — 现代高性能 Web 框架
-
----
-
-## 💬 QQ 群
-
-<p align="center">
-  <img src="docs/images/1097406397.png" alt="QuantMind QQ 群二维码" width="260">
-</p>
-
----
-
-<p align="center">
-  <strong>QuantMind</strong> — 让量化交易更简单
-</p>

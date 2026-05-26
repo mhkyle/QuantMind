@@ -4,7 +4,7 @@ uvicorn
 pydantic
 pydantic[email]
 pydantic-settings
-python-dotenv
+python-dotenv>=1.0.0
 python-multipart
 python-jose[cryptography]
 passlib[bcrypt]
@@ -14,9 +14,12 @@ tenacity
 user-agents
 aiofiles
 pyyaml
+slowapi
+websockets
 
 # 数据库与存储
 sqlalchemy
+greenlet
 psycopg2-binary
 asyncpg
 alembic
@@ -27,6 +30,7 @@ pandas>=2.0.0
 numpy==1.26.4
 baostock>=0.8.9
 duckdb>=1.4.4
+qlib
 plotly
 statsmodels
 PyJWT

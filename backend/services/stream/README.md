@@ -109,17 +109,17 @@ QuoteService（REST）
 # 行情专用 Redis（主力数据源）
 REMOTE_QUOTE_REDIS_HOST=quantmind-market-redis
 REMOTE_QUOTE_REDIS_PORT=6379
-REMOTE_QUOTE_REDIS_PASSWORD=<password>
+REMOTE_QUOTE_REDIS_PASSWORD=quantmind2026
 
 # 兼容旧环境变量名（可选，不建议新增使用）
 # REDIS_MARKET_HOST=<host>
 # REDIS_MARKET_PORT=6379
-# REDIS_MARKET_PASSWORD=<password>
+# REDIS_MARKET_PASSWORD=quantmind2026
 
 # 本地 Redis（行情缓存，TTL=1s）
 REDIS_HOST=localhost
 REDIS_PORT=6379
-REDIS_PASSWORD=<password>
+REDIS_PASSWORD=quantmind2026
 
 # 数据源选择（可选，默认 remote_redis）
 DEFAULT_SOURCE=remote_redis

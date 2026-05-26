@@ -53,11 +53,35 @@ ruff check backend/
 ruff format backend/
 ```
 
-### Backend in local development
-```bash
-uv ...
+### Backend Local Development (Hot-Reload with uv)
 
+**推荐用于日常开发，支持代码热重载**
+
+```bash
+# 一键配置开发环境 (首次运行)
+bash scripts/dev-setup.sh
+
+# 启动基础设施 (PostgreSQL + Redis)
+bash scripts/start-local-infra.sh
+
+# 启动所有服务 (带热重载)
+uv run dev.py
+
+# 启动单个服务 (用于调试)
+uv run dev.py api     # 只启动 API 服务
+uv run dev.py engine  # 只启动 Engine 服务
+uv run dev.py trade   # 只启动 Trade 服务
+uv run dev.py stream  # 只启动 Stream 服务
+uv run dev.py celery  # 只启动 Celery Worker
 ```
+
+**特性**:
+- ✅ 代码热重载 - 修改代码后自动重启服务
+- ✅ DEBUG 日志级别 - 详细的调试信息
+- ✅ 快速启动 - 无需构建 Docker 镜像
+- ✅ 单服务调试 - 可单独启动某个服务
+
+**详细文档**: 查看 [DEV_SETUP.md](./DEV_SETUP.md)
 
 ### Frontend (Electron app in `electron/`)
 ```bash

@@ -109,14 +109,17 @@ tmp/
 temp/
 .temp/
 run/*.pid
+.quickstart.txt
 
 # ==============================================================================
 # 5. Secrets & Config
 # ==============================================================================
 .env
 .env.local
+.env.dev
 .env.*.local
 !.env.example
+!.env.dev.example
 *.pem
 *.key
 .ssh/

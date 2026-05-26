@@ -1,0 +1,13 @@
+# UV Configuration for QuantMind
+# https://docs.astral.sh/uv/configuration/
+
+[tool.uv]
+# Use system Python instead of downloading managed Python
+python-preference = "system"
+
+# Allow using Python from the system PATH
+find-links = []
+
+[tool.uv.pip]
+# Use system Python for pip operations
+python = "system"
