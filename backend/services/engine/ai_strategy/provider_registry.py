@@ -34,10 +34,19 @@ try:
 except Exception as e:
     print(f"Warning: Failed to load DeepSeek provider: {e}")
 
+# 注册 Ollama 提供商
+try:
+    from .llm.ollama import OllamaProvider as OllamaLLMProvider
+
+    REGISTRY["ollama"] = OllamaLLMProvider
+except Exception as e:
+    print(f"Warning: Failed to load Ollama provider: {e}")
+
 
 def get_provider_name() -> str:
     """获取当前配置的提供商名称"""
-    return (os.getenv("LLM_PROVIDER") or "qwen").strip().lower()
+    # 本地开发默认使用 Ollama，生产环境通过环境变量覆盖
+    return (os.getenv("LLM_PROVIDER") or "ollama").strip().lower()
 
 
 def get_provider(name: str | None = None) -> BaseLLMProvider:

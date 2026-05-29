@@ -68,22 +68,31 @@ class ResilientLLMRouter:
     @staticmethod
     def _build_default_factories() -> dict[str, Callable[[], Any]]:
         from ..llm.deepseek import DeepseekLLM
+        from ..llm.ollama import OllamaLLM
         from ..llm.qwen import QwenLLM
 
         return {
             "qwen": QwenLLM,
             "deepseek": DeepseekLLM,
+            "ollama": OllamaLLM,
         }
 
     def _provider_order(self, preferred: str | None = None) -> list[str]:
+        # 本地开发默认使用 Ollama，生产环境通过环境变量覆盖
         preferred_name = (
-            (preferred or os.getenv("LLM_PROVIDER_FORCE") or os.getenv("LLM_PROVIDER") or "qwen").strip().lower()
+            (preferred or os.getenv("LLM_PROVIDER_FORCE") or os.getenv("LLM_PROVIDER") or "ollama").strip().lower()
         )
         fallback_env = os.getenv("LLM_FALLBACK_PROVIDERS", "").strip()
         if fallback_env:
             fallbacks = [x.strip().lower() for x in fallback_env.split(",") if x.strip()]
         else:
-            fallbacks = ["deepseek"] if preferred_name == "qwen" else ["qwen"]
+            # 智能回退: ollama -> qwen -> deepseek 或 qwen -> deepseek -> ollama
+            if preferred_name == "ollama":
+                fallbacks = ["qwen", "deepseek"]
+            elif preferred_name == "qwen":
+                fallbacks = ["deepseek", "ollama"]
+            else:
+                fallbacks = ["qwen", "ollama"]
 
         ordered = [preferred_name] + fallbacks
         uniq: list[str] = []

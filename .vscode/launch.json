@@ -1,0 +1,108 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug API Service",
+      "type": "python",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "backend.services.api.main:app",
+        "--host", "0.0.0.0",
+        "--port", "8000",
+        "--reload",
+        "--reload-dir", "backend"
+      ],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "APP_ENV": "development",
+        "DEBUG": "true",
+        "DB_HOST": "localhost",
+        "REDIS_HOST": "localhost"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Debug Engine Service",
+      "type": "python",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "backend.services.engine.main:app",
+        "--host", "0.0.0.0",
+        "--port", "8001",
+        "--reload",
+        "--reload-dir", "backend"
+      ],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "APP_ENV": "development",
+        "DEBUG": "true",
+        "DB_HOST": "localhost",
+        "REDIS_HOST": "localhost"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Debug Trade Service",
+      "type": "python",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "backend.services.trade.main:app",
+        "--host", "0.0.0.0",
+        "--port", "8002",
+        "--reload",
+        "--reload-dir", "backend"
+      ],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "APP_ENV": "development",
+        "DEBUG": "true",
+        "DB_HOST": "localhost",
+        "REDIS_HOST": "localhost"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Debug Stream Service",
+      "type": "python",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "backend.services.stream.main:app",
+        "--host", "0.0.0.0",
+        "--port", "8003",
+        "--reload",
+        "--reload-dir", "backend"
+      ],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "APP_ENV": "development",
+        "DEBUG": "true",
+        "DB_HOST": "localhost",
+        "REDIS_HOST": "localhost"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Debug Tests",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/backend/main_oss.py",
+      "args": ["unit"],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "APP_ENV": "test",
+        "DB_HOST": "localhost",
+        "REDIS_HOST": "localhost"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": false
+    }
+  ]
+}

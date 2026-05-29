@@ -23,7 +23,8 @@ class AIStrategyConfig(BaseSettings):
     DEBUG: bool = False
 
     # ============ LLM配置 ============
-    LLM_PROVIDER: str = os.getenv("LLM_PROVIDER", "qwen")
+    # 本地开发默认使用 Ollama，生产环境通过环境变量覆盖为 qwen
+    LLM_PROVIDER: str = os.getenv("LLM_PROVIDER", "ollama")
     LLM_MODEL: str = os.getenv("QWEN_MODEL", "qwen3.6-plus")
     # 支持 DASHSCOPE_API_KEY（官方推荐）或 QWEN_API_KEY
     LLM_API_KEY: str = os.getenv("DASHSCOPE_API_KEY") or os.getenv("QWEN_API_KEY", "")
@@ -288,10 +289,16 @@ def validate_required_config(config: AIStrategyConfig) -> None:
     Raises:
         ValueError: 当必需配置缺失时
     """
-    required_configs = {
-        "LLM_API_KEY": config.LLM_API_KEY,
-        "DATABASE_URL": config.DATABASE_URL,
-    }
+    # Ollama 本地模式不需要 API Key
+    if config.LLM_PROVIDER == "ollama":
+        required_configs = {
+            "DATABASE_URL": config.DATABASE_URL,
+        }
+    else:
+        required_configs = {
+            "LLM_API_KEY": config.LLM_API_KEY,
+            "DATABASE_URL": config.DATABASE_URL,
+        }
 
     missing = [key for key, value in required_configs.items() if not value or not value.strip()]
 
@@ -306,5 +313,5 @@ def validate_required_config(config: AIStrategyConfig) -> None:
             raise ValueError("检测到默认数据库密码，请修改为实际密码")
 
     # 验证LLM提供商
-    if config.LLM_PROVIDER not in ["qwen", "deepseek"]:
-        raise ValueError(f"不支持的LLM提供商: {config.LLM_PROVIDER}. 支持: qwen, deepseek")
+    if config.LLM_PROVIDER not in ["qwen", "deepseek", "ollama"]:
+        raise ValueError(f"不支持的LLM提供商: {config.LLM_PROVIDER}. 支持: qwen, deepseek, ollama")
